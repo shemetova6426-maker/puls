@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#1a0508" />
+  <title>ПУЛЬС</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="game" aria-label="Игровое поле Пульс"></canvas>
+
+    <div id="hud" class="hud hidden" aria-live="polite">
+      <div class="hud-top">
+        <div class="hud-stats">
+          <div class="stat">КРОВОТОК: <span id="score">0</span> м</div>
+          <div class="stat muted">РЕКОРД: <span id="best">0</span> м</div>
+        </div>
+        <div class="audio-btns">
+          <button id="music-btn" class="icon-btn" type="button" aria-label="Музыка" title="Музыка">🎵</button>
+          <button id="sfx-btn" class="icon-btn" type="button" aria-label="Звуки" title="Звуки">🔊</button>
+        </div>
+      </div>
+      <div class="tension-wrap">
+        <div class="tension-label">НАПРЯЖЕНИЕ</div>
+        <div class="tension-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div id="tension-fill" class="tension-fill"></div>
+        </div>
+      </div>
+      <div id="combo-toast" class="combo-toast hidden"></div>
+      <div id="tutorial" class="tutorial hidden">
+        <span id="tutorial-text">ЗАЖМИ</span>
+      </div>
+    </div>
+
+    <div id="start-screen" class="overlay">
+      <div class="overlay-inner">
+        <h1 class="title">ПУЛЬС</h1>
+        <p class="tagline">Проведи импульс как можно дальше</p>
+        <p class="hint">Зажми — сжаться. Отпусти — восстановиться.</p>
+        <p class="best-line">Рекорд: <span id="start-best">0</span> м</p>
+        <div class="audio-settings">
+          <button id="start-music-btn" class="audio-toggle" type="button">🎵 Музыка ВКЛ</button>
+          <button id="start-sfx-btn" class="audio-toggle" type="button">🔊 Звуки ВКЛ</button>
+        </div>
+        <button id="start-btn" class="primary-btn" type="button">НАЧАТЬ</button>
+      </div>
+    </div>
+
+    <div id="gameover-screen" class="overlay hidden">
+      <div class="overlay-inner">
+        <h2 class="gameover-title">КРОВОТОК ОСТАНОВЛЕН</h2>
+        <p class="result">Результат: <span id="final-score">0</span> м</p>
+        <p id="new-record" class="new-record hidden">🏆 НОВЫЙ РЕКОРД</p>
+        <div class="audio-settings">
+          <button id="go-music-btn" class="audio-toggle" type="button">🎵 Музыка ВКЛ</button>
+          <button id="go-sfx-btn" class="audio-toggle" type="button">🔊 Звуки ВКЛ</button>
+        </div>
+        <button id="retry-btn" class="primary-btn" type="button">ЕЩЁ РАЗ</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
